@@ -6,7 +6,7 @@ GitHub teslimi için sırlardan ve kurulu bağımlılıklardan arındırılmış
 
 | Kontrol | Sonuç |
 |---|---|
-| Pytest | **42 geçti**, hata yok. TestClient/httpx kullanımında bir deprecation uyarısı var; test başarısızlığı değil. |
+| Pytest | **43 geçti**, hata yok. TestClient/httpx kullanımında bir deprecation uyarısı var; test başarısızlığı değil. Kurulumun İngilizce Windows terminalinde Türkçe çıktı verebilmesi regresyon testiyle korunur. |
 | Python Ruff | backend, tests, scripts: geçti |
 | Python compileall | backend ve scripts: geçti |
 | TypeScript | `tsc --noEmit`: üretim build adımında geçti |

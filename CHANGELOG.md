@@ -2,6 +2,8 @@
 
 ## 0.1.0 son kontroller — 2026-12-08
 
+- GitHub'ın Windows runner'ında yakalanan cp1252/Türkçe çıktı hatası giderildi; kurulum scripti stdout/stderr için UTF-8 kullanır. Regresyon testi eklendi.
+
 - GitHub üzerinden arkadaş kurulumu için ayrıntılı INSTALL.md, taşınabilir Python kurulum scripti ve macOS/Linux başlatıcısı eklendi; PowerShell script izni gerektirmeyen Windows yolu belgelendi.
 - Kurulum mevcut `.env` dosyasını korur; yeni kurulumda anahtarsız kurallı mod hazırlar. Windows temiz kaynak kurulumunda pip/npm ve React derlemesi doğrulandı.
 - CI için Windows/Ubuntu matrisi eklendi; API anahtarı, veritabanı, node_modules, sanal ortam ve derleme çıktıları kaynak paylaşımının dışında tutulur.

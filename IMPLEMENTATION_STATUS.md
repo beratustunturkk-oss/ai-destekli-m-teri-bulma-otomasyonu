@@ -58,6 +58,6 @@ Faz 1'in yerel çekirdeği geliştirildi. Faz 2–6 için belirli işleyen akı�
 
 ## Test kaydı
 
-Son doğrulamada 42 pytest testi geçti. Frontend TypeScript üretim derlemesi ve ESLint geçti; Python Ruff geçti. Güncel son kontrol, doğrulama sınırları ve tarayıcı sonuçları [VERIFICATION.md](VERIFICATION.md) dosyasında tutulur.
+Son doğrulamada 43 pytest testi geçti. Frontend TypeScript üretim derlemesi ve ESLint geçti; Python Ruff geçti. Güncel son kontrol, doğrulama sınırları ve tarayıcı sonuçları [VERIFICATION.md](VERIFICATION.md) dosyasında tutulur.
 
 API uçtan uca yerel satış akışı; manuel/test girdisi → kayıt → analiz → puan/kapsam → demo → mesaj taslağı → versiyonlu teklif → CRM satış kaydı doğrulandı. Bu, gerçek OSM/Gemini uçtan uca doğrulaması değildir.

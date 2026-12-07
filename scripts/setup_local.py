@@ -32,6 +32,11 @@ def check_prerequisites():
 
 
 def main():
+    # Redirected Windows CI terminals can default to cp1252, which cannot encode
+    # Turkish messages. Keep setup output consistent without OS locale changes.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Sadece ön gereksinimleri kontrol et; dosyaları değiştirme.")
     args = parser.parse_args()
