@@ -1,0 +1,25 @@
+# Optional overlay: docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+# Requires POSTGRES_PASSWORD in your ignored .env; no database port exposed.
+services:
+  app:
+    environment:
+      DATABASE_URL: postgresql+psycopg://hunter:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/hunter
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hunter
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: hunter
+    volumes:
+      - hunter_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hunter -d hunter"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+volumes:
+  hunter_pg:
